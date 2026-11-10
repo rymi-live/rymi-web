@@ -509,6 +509,13 @@ export class RymiCall {
                         : 'agent_error';
                     this._setStatus('error');
                     this._emit('error', createCallError(message));
+                } else if (msg.type === 'captured_field') {
+                    const field = typeof msg.field === 'string' ? msg.field.trim() : '';
+                    const value = typeof msg.value === 'string' ? msg.value : '';
+                    if (field) {
+                        this._emit('captured_field', { field, value });
+                        this._emit('capturedField', { field, value });
+                    }
                 } else if (msg.type === 'call_ended') {
                     const reason = typeof msg.reason === 'string' && msg.reason.trim()
                         ? msg.reason

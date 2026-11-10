@@ -19,6 +19,9 @@ export interface RymiCallEvents {
     error: (error: Error) => void;
     /** Fired when the call status changes. */
     status: (status: RymiCallStatus) => void;
+    /** Fired when a field is captured by the agent during the call. */
+    captured_field: (data: { field: string; value: string }) => void;
+    capturedField: (data: { field: string; value: string }) => void;
     /**
      * Fired when browser autoplay policy blocks/unblocks agent audio.
      * When `blocked: true`, the UI MUST show a button that calls
