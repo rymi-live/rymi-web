@@ -2,6 +2,15 @@
     "name": "@rymi/web",
     "version": "1.0.0",
     "description": "Browser SDK for Rymi voice agents over WebRTC",
+    "homepage": "https://docs.rymi.live/api/sdk-web",
+    "keywords": [
+        "voice-ai",
+        "voice-agent",
+        "voice-widget",
+        "webrtc",
+        "browser",
+        "rymi"
+    ],
     "license": "MIT",
     "type": "module",
     "repository": {
