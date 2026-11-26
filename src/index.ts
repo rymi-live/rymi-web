@@ -25,6 +25,7 @@ if (typeof window !== 'undefined') {
 
 export { Rymi };
 export { RymiCall } from './call';
+export { isRymiSecretKey, SECRET_KEY_IN_BROWSER_MESSAGE } from './secretKey';
 export type {
     RymiCallDiagnosticEvent,
     RymiCallDiagnosticStage,

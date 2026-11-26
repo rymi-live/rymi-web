@@ -1,4 +1,5 @@
 import { RymiCall } from './call';
+import { isRymiSecretKey, SECRET_KEY_IN_BROWSER_MESSAGE } from './secretKey';
 import type {
     RymiConnectionConfig,
     RymiPublishableConfig,
@@ -32,6 +33,7 @@ export class Rymi {
             if (!config.url || !config.token) {
                 throw new Error('Rymi token connection requires both url and token.');
             }
+            if (isRymiSecretKey(config.token)) throw new Error(SECRET_KEY_IN_BROWSER_MESSAGE);
             return new RymiCall(async () => ({
                 url: config.url,
                 token: config.token
@@ -42,6 +44,7 @@ export class Rymi {
             if (!config.publishableKey) {
                 throw new Error('Rymi publishable-key connection requires publishableKey.');
             }
+            if (isRymiSecretKey(config.publishableKey)) throw new Error(SECRET_KEY_IN_BROWSER_MESSAGE);
             return new RymiCall(() => this.resolvePublishableCredentials(config), config);
         }
 
