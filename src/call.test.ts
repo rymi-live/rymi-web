@@ -353,6 +353,28 @@ describe('RymiCall connect diagnostics', () => {
     expect(endedSpy).toHaveBeenCalledWith({ reason: 'end_call_tool' });
     expect(mocks.disconnect).toHaveBeenCalledTimes(1);
   });
+
+  it('surfaces the connect error instead of ended when RoomEvent.Disconnected fires during connect', async () => {
+    const call = createTestCall();
+    const statusSpy = vi.fn();
+    const endedSpy = vi.fn();
+    const errorSpy = vi.fn();
+    call.on('status', statusSpy);
+    call.on('ended', endedSpy);
+    call.on('error', errorSpy);
+
+    mocks.connect.mockImplementationOnce(async () => {
+      (call as any).room.emit('disconnected');
+      throw new Error('could not establish pc connection');
+    });
+
+    await expect((call as any)._connect()).rejects.toThrow(/WebRTC media path/);
+
+    expect(call.status).toBe('error');
+    expect(endedSpy).not.toHaveBeenCalled();
+    expect(statusSpy).not.toHaveBeenCalledWith('ended');
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('RymiCall sentence events', () => {

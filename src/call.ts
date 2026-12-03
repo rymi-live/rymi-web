@@ -534,6 +534,12 @@ export class RymiCall {
                 this.suppressDisconnectEvent = false;
                 return;
             }
+            // LiveKit fires Disconnected before rejecting room.connect() on ICE/signaling
+            // failure. Ignore it while connect() is in flight so the catch block surfaces
+            // the actual error instead of masking it as a normal hangup.
+            if (this.isConnecting) {
+                return;
+            }
 
             this._markEnded(this.remoteEndReason || 'agent_hangup');
         });
